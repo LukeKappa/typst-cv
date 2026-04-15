@@ -1,0 +1,36 @@
+name: Build and Release CV
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v3
+
+      - name: Compile CV
+        run: typst compile cv.typ lukeEsterhuizenCV.pdf
+
+      - name: Create Date Tag
+        id: date
+        run: echo "tag=$(date +'%y%m%d')" >> $GITHUB_OUTPUT
+
+      - name: Create or Update Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.date.outputs.tag }}
+          name: Release ${{ steps.date.outputs.tag }}
+          files: lukeEsterhuizenCV.pdf
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
