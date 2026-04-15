@@ -19,7 +19,7 @@ jobs:
         uses: typst-community/setup-typst@v3
 
       - name: Compile CV
-        run: typst compile cv.typ lukeEsterhuizenCV.pdf
+        run: typst compile --font-path fonts cv.typ lukeEsterhuizenCV.pdf
 
       - name: Create Date Tag
         id: date
