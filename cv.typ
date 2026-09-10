@@ -1,5 +1,6 @@
 #import "@preview/modern-cv:0.9.0": *
 
+#fa-version("6")
 #show: resume.with(
   author: (
     firstname: "Luke",
@@ -15,7 +16,8 @@
   date: datetime.today().display(),
   profile-picture: none,
   language: "en",
-  colored-headers: true,
+  font: "Source Sans 3",
+  header-font: "Roboto",
   show-footer: false,
   show-address-icon: true,
   paper-size: "a4",
@@ -68,24 +70,24 @@
 ]
 
 #resume-entry(
-  title: "MyLMS Rewrite",
-  location: github-link("LukeKappa/mylms-rewrite"),
+  title: "MyLMS Downloader",
+  location: github-link("LukeKappa/pdfdownloadmylms"),
   date: "2026",
-  description: "Rust, Next.js",
+  description: "JavaScript, Chrome Extension (Manifest v3)",
 )
 #resume-item[
-  - A high-performance offline-first dashboard for Moodle LMS. Decouples the UI from the legacy backend by reverse-engineering the LMS API.
-  - Features a Rust-powered API backend, N+1 optimization, an offline-first architecture using IndexedDB, multi-layer caching.
-  - Provies a distraction-free UI with native dark mode and LaTeX support.
+  - A Manifest v3 Chrome extension for Eduvos MyLMS that automates downloading and organizing course materials into structured local folders.
+  - Injects inline action badges on course pages for single-click downloads and runs service worker queues for sequential bulk downloads.
+  - Features headless book-to-PDF export via Chrome debugger API and automated gating feedback form completion.
 ]
 
 #resume-entry(
   title: "Minimalist Portfolio",
   location: github-link("LukeKappa/min-portfolio"),
   date: "2026",
-  description: "Semantic HTML5, CSS3",
+  description: "Rust (Zola SSG), Modern CSS3",
 )
 #resume-item[
-  - A minimal, performance-focused personal website built with vanilla HTML and CSS and zero dependencies.
-  - Prioritizes content over a complex technology stack, featuring a fluid responsive layout, dark mode, micro-interactions, efficient CSS animations, and instant load times.
+  - A minimal, performance-focused personal website and blog built with the Zola static site generator and zero client-side JavaScript.
+  - Features a custom CSS design system, automated build-time Table of Contents and reading metrics, Markdown authoring, and CI/CD deployment to Cloudflare Pages edge cache.
 ]
